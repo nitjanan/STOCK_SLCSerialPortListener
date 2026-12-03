@@ -92,6 +92,15 @@ namespace SerialPortListener
             // ย้ายมาจาก ucBackup: โหลดค่า config การสำรองข้อมูล + เริ่มตัวจับเวลา auto backup
             LoadBackupConfig();
             InitAutoBackupTimer();
+
+            // มองเห็นรายการชั่งเฉพาะ user ของตัวเอง: บันทึกทันทีเมื่อติ๊ก
+            chkOwnWeightOnly.Checked = OwnWeightOnlySetting.IsEnabled;
+            chkOwnWeightOnly.CheckedChanged += chkOwnWeightOnly_CheckedChanged;
+        }
+        private void chkOwnWeightOnly_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!OwnWeightOnlySetting.Save(chkOwnWeightOnly.Checked))
+                MessageBox.Show("บันทึกการตั้งค่าไม่สำเร็จ", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         // ตอน constructor ทำงาน (สร้าง ucSetting เป็นลูกของ MainForm) ยังไม่ผ่าน Login
@@ -114,6 +123,7 @@ namespace SerialPortListener
             btnBrowsePgDump.Enabled = canEdit;
             btnBrowseBackupDir.Enabled = canEdit;
             chkAutoBackup.Enabled = canEdit;
+            chkOwnWeightOnly.Enabled = canEdit;
             dtpAutoBackupStart.Enabled = canEdit;
             dtpAutoBackupEnd.Enabled = canEdit;
         }

@@ -45,6 +45,7 @@
             this.btnBackup = new System.Windows.Forms.Button();
             this.lbLastAutoBackup = new System.Windows.Forms.Label();
             this.chkAutoBackup = new System.Windows.Forms.CheckBox();
+            this.chkOwnWeightOnly = new System.Windows.Forms.CheckBox();
             this.btnSaveReportLogo = new System.Windows.Forms.Button();
             this.chkAutoFillWeightIn = new System.Windows.Forms.CheckBox();
             this.chkShowReportAddress = new System.Windows.Forms.CheckBox();
@@ -350,21 +351,31 @@
             // gbWeighSetting
             //
             this.gbWeighSetting.Controls.Add(this.chkAutoFillWeightIn);
+            this.gbWeighSetting.Controls.Add(this.chkOwnWeightOnly);
             this.gbWeighSetting.Location = new System.Drawing.Point(12, 148);
             this.gbWeighSetting.Name = "gbWeighSetting";
-            this.gbWeighSetting.Size = new System.Drawing.Size(729, 62);
+            this.gbWeighSetting.Size = new System.Drawing.Size(729, 80);
             this.gbWeighSetting.TabIndex = 1;
             this.gbWeighSetting.TabStop = false;
             this.gbWeighSetting.Text = "การชั่งน้ำหนัก";
             //
             // chkAutoFillWeightIn
             //
-            this.chkAutoFillWeightIn.Location = new System.Drawing.Point(20, 26);
+            this.chkAutoFillWeightIn.Location = new System.Drawing.Point(20, 22);
             this.chkAutoFillWeightIn.Name = "chkAutoFillWeightIn";
             this.chkAutoFillWeightIn.Size = new System.Drawing.Size(695, 26);
             this.chkAutoFillWeightIn.TabIndex = 0;
             this.chkAutoFillWeightIn.Text = "ดึงน้ำหนักเข้าจากรายการแรกของรถในวันเดียวกันมาใส่อัตโนมัติเมื่อกรอกทะเบียนรถ";
             this.chkAutoFillWeightIn.UseVisualStyleBackColor = true;
+            //
+            // chkOwnWeightOnly
+            //
+            this.chkOwnWeightOnly.Location = new System.Drawing.Point(20, 48);
+            this.chkOwnWeightOnly.Name = "chkOwnWeightOnly";
+            this.chkOwnWeightOnly.Size = new System.Drawing.Size(695, 26);
+            this.chkOwnWeightOnly.TabIndex = 1;
+            this.chkOwnWeightOnly.Text = "มองเห็นรายการชั่งเฉพาะ user ของตัวเอง";
+            this.chkOwnWeightOnly.UseVisualStyleBackColor = true;
             //
             // gbBackupConfig
             //
@@ -381,7 +392,7 @@
             this.gbBackupConfig.Controls.Add(this.btnBackup);
             this.gbBackupConfig.Controls.Add(this.lbLastAutoBackup);
             this.gbBackupConfig.Controls.Add(this.chkAutoBackup);
-            this.gbBackupConfig.Location = new System.Drawing.Point(12, 218);
+            this.gbBackupConfig.Location = new System.Drawing.Point(12, 236);
             this.gbBackupConfig.Name = "gbBackupConfig";
             this.gbBackupConfig.Size = new System.Drawing.Size(729, 172);
             this.gbBackupConfig.TabIndex = 2;
@@ -519,9 +530,9 @@
             this.btnSaveReportLogo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSaveReportLogo.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSaveReportLogo.ForeColor = System.Drawing.Color.White;
-            this.btnSaveReportLogo.Location = new System.Drawing.Point(12, 402);
+            this.btnSaveReportLogo.Location = new System.Drawing.Point(12, 414);
             this.btnSaveReportLogo.Name = "btnSaveReportLogo";
-            this.btnSaveReportLogo.Size = new System.Drawing.Size(729, 44);
+            this.btnSaveReportLogo.Size = new System.Drawing.Size(729, 40);
             this.btnSaveReportLogo.TabIndex = 3;
             this.btnSaveReportLogo.Text = "บันทึกการตั้งค่าทั้งหมด";
             this.btnSaveReportLogo.UseVisualStyleBackColor = false;
@@ -1974,5 +1985,6 @@
         private System.Windows.Forms.Button btnBackup;
         private System.Windows.Forms.Label lbLastAutoBackup;
         private System.Windows.Forms.CheckBox chkAutoBackup;
+        private System.Windows.Forms.CheckBox chkOwnWeightOnly;
     }
 }
