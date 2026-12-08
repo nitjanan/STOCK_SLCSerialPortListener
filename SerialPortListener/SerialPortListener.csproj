@@ -417,6 +417,7 @@
       <DependentUpon>usersDataSet.xsd</DependentUpon>
     </Compile>
     <Compile Include="UserScaleSync.cs" />
+    <Compile Include="WebAppApi.cs" />
     <Compile Include="OwnWeightOnlySetting.cs" />
     <Compile Include="Utils.cs" />
     <Compile Include="Weight.cs" />
