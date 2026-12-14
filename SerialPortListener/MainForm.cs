@@ -1313,8 +1313,58 @@ namespace SerialPortListener
               autoSave();
         }
 
+        private bool checkHistoricalDateConstraint()
+        {
+            if (Globals.isPermissionEditWeight())
+            {
+                return true;
+            }
+
+            if ((DateTime.Today - dtDate.Value.Date).TotalDays > 1)
+            {
+                // รายการค้างชั่ง (ชั่งเข้าแล้ว มีแค่น้ำหนักรถ ยังไม่ได้ชั่งออก) ให้บันทึกต่อได้ แม้วันที่จะย้อนหลัง
+                if (isPendingWeighOut(tbId.Text))
+                    return true;
+
+                MessageBox.Show("ไม่สามารถบันทึกข้อมูลย้อนหลังได้", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            return true;
+        }
+
+        // เช็คจากค่าที่บันทึกไว้ใน DB (ไม่ใช่ค่าบนฟอร์ม เพราะตอนชั่งออกช่องน้ำหนักรวมจะมีค่าแล้ว)
+        // true = รายการนี้มีอยู่แล้ว มีน้ำหนักรถ แต่น้ำหนักรวมยังเป็น 0
+        private bool isPendingWeighOut(string weightId)
+        {
+            if (string.IsNullOrEmpty(weightId))
+                return false;
+
+            OdbcCommand pgCommand = (OdbcCommand)dl.sqlConn().CreateCommand();
+            pgCommand.CommandText =
+                "SELECT COUNT(*) FROM weight WHERE weight_id = ? " +
+                "AND COALESCE(น้ำหนักรถ, 0) <> 0 AND COALESCE(น้ำหนักรวม, 0) = 0";
+            pgCommand.Parameters.AddWithValue("", weightId);
+            try
+            {
+                dl.connect();
+                object result = pgCommand.ExecuteScalar();
+                return result != null && result != DBNull.Value && Convert.ToInt32(result) > 0;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+            finally
+            {
+                dl.close();
+            }
+        }
+
         private void autoSave()
         {
+            if (!checkHistoricalDateConstraint())
+                return;
 
             Boolean isPasswordCorrect = true;
             if (tbCarLicenseId.Text == "" || tbCarLicense.Text == "") {
@@ -2088,6 +2138,9 @@ namespace SerialPortListener
 
         private void btPrintIn_Click(object sender, EventArgs e)
         {
+            if (!checkHistoricalDateConstraint())
+                return;
+
             //เช็คค่าว่าง
             showErrorWeightInEmty();
 
@@ -3084,6 +3137,9 @@ namespace SerialPortListener
 
         private void btPrintOut_Click(object sender, EventArgs e)
         {
+            if (!checkHistoricalDateConstraint())
+                return;
+
             //เช็คค่าว่าง
             showErrorWeightOutEmty();
 
@@ -3103,6 +3159,9 @@ namespace SerialPortListener
 
         private void btPrintAll_Click(object sender, EventArgs e)
         {
+            if (!checkHistoricalDateConstraint())
+                return;
+
             //เช็คค่าว่าง
             //showErrorWeightInEmty();
             //showErrorWeightOutEmty();
